@@ -44,7 +44,8 @@ function App() {
   return (
     <div className="page">
       <div className="search-card">
-        <h1 className="heading">GitHub User Search</h1>
+        <h1 className="heading">GitHub User Finder</h1>
+        <p className="subtitle">Search a GitHub username to see profile details.</p>
 
         <div className="search-row">
           <input
