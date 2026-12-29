@@ -46,7 +46,7 @@ function App() {
               id="name"
               name="name"
               type="text"
-              placeholder="Enter student name"
+              placeholder="e.g. MS Dhoni"
               value={form.name}
               onChange={handleChange}
             />
@@ -58,7 +58,7 @@ function App() {
               id="age"
               name="age"
               type="number"
-              placeholder="Enter age"
+              placeholder="e.g. 14"
               min="1"
               max="99"
               value={form.age}
@@ -76,7 +76,7 @@ function App() {
             >
               <option value="" disabled>Select grade</option>
               {GRADES.map((g) => (
-                <option key={g} value={g}>Grade {g}</option>
+                <option key={g} value={g}>Class {g}</option>
               ))}
             </select>
           </div>
@@ -99,7 +99,7 @@ function App() {
               <li key={student.id} className="student-item">
                 <div className="student-info">
                   <span className="student-name">{student.name}</span>
-                  <span className="student-meta">Age: {student.age} &nbsp;·&nbsp; Grade: {student.grade}</span>
+                  <span className="student-meta">Age: {student.age} &nbsp;·&nbsp; Class {student.grade}</span>
                 </div>
                 <button
                   className="btn-remove"
