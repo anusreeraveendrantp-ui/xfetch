@@ -1,118 +1,156 @@
 import { useState } from 'react'
 import './App.css'
 
-const GRADES = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']
-
-const emptyForm = { name: '', age: '', grade: '' }
-
 function App() {
-  const [form, setForm] = useState(emptyForm)
-  const [students, setStudents] = useState([])
+  const [username, setUsername] = useState('')
+  const [user, setUser] = useState(null)
+  const [error, setError] = useState(null)
+  const [loading, setLoading] = useState(false)
 
-  function handleChange(e) {
-    const { name, value } = e.target
-    setForm((prev) => ({ ...prev, [name]: value }))
+  async function searchUser() {
+    if (!username.trim()) {
+      setError('Please enter a GitHub username.')
+      setUser(null)
+      return
+    }
+
+    setUser(null)
+    setError(null)
+    setLoading(true)
+
+    try {
+      const res = await fetch(`https://api.github.com/users/${username.trim()}`)
+      if (res.status === 404) {
+        throw new Error(`No GitHub user found for "${username.trim()}".`)
+      }
+      if (!res.ok) {
+        throw new Error('Something went wrong. Please try again.')
+      }
+      const data = await res.json()
+      setUser(data)
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setLoading(false)
+    }
   }
 
-  function handleSubmit(e) {
-    e.preventDefault()
-    const { name, age, grade } = form
-    if (!name.trim() || !age || !grade) return
-    setStudents((prev) => [
-      ...prev,
-      { id: Date.now(), name: name.trim(), age, grade },
-    ])
-    setForm(emptyForm)
+  function handleKeyDown(e) {
+    if (e.key === 'Enter') searchUser()
   }
 
-  function handleClear() {
-    setForm(emptyForm)
-  }
-
-  function handleRemove(id) {
-    setStudents((prev) => prev.filter((s) => s.id !== id))
-  }
+  const showInitial = !user && !error && !loading
 
   return (
     <div className="page">
-      <div className="card">
-        <h1 className="heading">Student Entry Form</h1>
-        <p className="subtitle">Add students and review the list below.</p>
+      <div className="search-card">
+        <h1 className="heading">GitHub User Search</h1>
 
-        <form className="form" onSubmit={handleSubmit}>
-          <div className="field">
-            <label htmlFor="name">Name</label>
-            <input
-              id="name"
-              name="name"
-              type="text"
-              placeholder="e.g. MS Dhoni"
-              value={form.name}
-              onChange={handleChange}
-            />
-          </div>
+        <div className="search-row">
+          <input
+            type="text"
+            name="username"
+            className="search-input"
+            placeholder="Enter GitHub username…"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            onKeyDown={handleKeyDown}
+            aria-label="GitHub username"
+          />
+          <button
+            className="search-btn"
+            onClick={searchUser}
+            disabled={loading}
+          >
+            {loading ? 'Searching…' : 'Search'}
+          </button>
+        </div>
 
-          <div className="field">
-            <label htmlFor="age">Age</label>
-            <input
-              id="age"
-              name="age"
-              type="number"
-              placeholder="e.g. 14"
-              min="1"
-              max="99"
-              value={form.age}
-              onChange={handleChange}
-            />
-          </div>
+        {error && (
+          <p className="message message--error">{error}</p>
+        )}
 
-          <div className="field">
-            <label htmlFor="grade">Grade</label>
-            <select
-              id="grade"
-              name="grade"
-              value={form.grade}
-              onChange={handleChange}
-            >
-              <option value="" disabled>Select grade</option>
-              {GRADES.map((g) => (
-                <option key={g} value={g}>Class {g}</option>
-              ))}
-            </select>
-          </div>
-
-          <div className="form-actions">
-            <button type="submit" className="btn-primary">Add Student</button>
-            <button type="button" className="btn-secondary" onClick={handleClear}>Clear</button>
-          </div>
-        </form>
-      </div>
-
-      <div className="card student-list-card">
-        <h2 className="list-heading">Student List</h2>
-
-        {students.length === 0 ? (
-          <p className="empty-state">No students added yet.</p>
-        ) : (
-          <ul className="student-list">
-            {students.map((student) => (
-              <li key={student.id} className="student-item">
-                <div className="student-info">
-                  <span className="student-name">{student.name}</span>
-                  <span className="student-meta">Age: {student.age} &nbsp;·&nbsp; Class {student.grade}</span>
-                </div>
-                <button
-                  className="btn-remove"
-                  onClick={() => handleRemove(student.id)}
-                  aria-label={`Remove ${student.name}`}
-                >
-                  Remove
-                </button>
-              </li>
-            ))}
-          </ul>
+        {showInitial && (
+          <p className="message message--hint">
+            No user yet. Try searching for &apos;octocat&apos;.
+          </p>
         )}
       </div>
+
+      {user && (
+        <div className="profile-card">
+          <div className="profile-header">
+            <img
+              className="avatar"
+              src={user.avatar_url}
+              alt={`${user.login}'s avatar`}
+            />
+            <div className="profile-identity">
+              <h2 className="profile-name">{user.name || user.login}</h2>
+              <a
+                className="profile-login"
+                href={user.html_url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                @{user.login}
+              </a>
+            </div>
+          </div>
+
+          <div className="profile-stats">
+            <div className="stat">
+              <span className="stat-value">{user.followers}</span>
+              <span className="stat-label">Followers</span>
+            </div>
+            <div className="stat">
+              <span className="stat-value">{user.following}</span>
+              <span className="stat-label">Following</span>
+            </div>
+            <div className="stat">
+              <span className="stat-value">{user.public_repos}</span>
+              <span className="stat-label">Repos</span>
+            </div>
+          </div>
+
+          <ul className="profile-details">
+            {user.location && (
+              <li>
+                <span className="detail-label">Location</span>
+                <span className="detail-value">{user.location}</span>
+              </li>
+            )}
+            {user.company && (
+              <li>
+                <span className="detail-label">Company</span>
+                <span className="detail-value">{user.company}</span>
+              </li>
+            )}
+            {user.blog && (
+              <li>
+                <span className="detail-label">Website</span>
+                <a
+                  className="detail-link"
+                  href={user.blog.startsWith('http') ? user.blog : `https://${user.blog}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {user.blog}
+                </a>
+              </li>
+            )}
+          </ul>
+
+          <a
+            className="github-link"
+            href={user.html_url}
+            target="_blank"
+            rel="noreferrer"
+          >
+            View on GitHub →
+          </a>
+        </div>
+      )}
     </div>
   )
 }

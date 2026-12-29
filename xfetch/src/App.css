@@ -3,12 +3,12 @@
   max-width: 560px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 20px;
   align-self: flex-start;
 }
 
-/* ── Card ── */
-.card {
+/* ── Search card ── */
+.search-card {
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -16,50 +16,34 @@
   box-shadow: var(--shadow);
 }
 
-/* ── Heading & subtitle ── */
 .heading {
   font-size: 1.5rem;
   font-weight: 600;
-  margin-bottom: 4px;
-}
-
-.subtitle {
-  color: var(--text);
-  margin: 0 0 24px;
-  font-size: 0.95rem;
-}
-
-/* ── Form ── */
-.form {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.field label {
-  font-size: 0.875rem;
-  font-weight: 500;
   color: var(--text-h);
+  margin: 0 0 20px;
 }
 
-.field input,
-.field select {
+.search-row {
+  display: flex;
+  gap: 10px;
+}
+
+.search-input {
+  flex: 1;
   font: inherit;
   font-size: 0.95rem;
-  padding: 9px 12px;
+  padding: 9px 14px;
   border: 1px solid var(--border);
   border-radius: 6px;
   background: var(--bg);
   color: var(--text-h);
   outline: none;
   transition: border-color 0.2s, box-shadow 0.2s;
-  width: 100%;
+
+  &::placeholder {
+    color: var(--text);
+    opacity: 0.7;
+  }
 
   &:focus {
     border-color: var(--accent);
@@ -67,158 +51,211 @@
   }
 }
 
-.field select {
-  appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b6375' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 12px center;
-  padding-right: 32px;
-}
-
-/* ── Form actions ── */
-.form-actions {
-  display: flex;
-  gap: 12px;
-  margin-top: 4px;
-}
-
-.btn-primary {
-  flex: 1;
+.search-btn {
   font: inherit;
   font-size: 0.95rem;
   font-weight: 500;
-  padding: 10px 20px;
+  padding: 9px 22px;
   border: none;
   border-radius: 6px;
   background: var(--accent);
   color: #fff;
   cursor: pointer;
-  transition: background 0.2s;
+  white-space: nowrap;
+  transition: background 0.2s, opacity 0.2s;
 
-  &:hover {
+  &:hover:not(:disabled) {
     background: var(--accent-hover);
   }
 
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
   &:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
   }
 }
 
-.btn-secondary {
-  font: inherit;
-  font-size: 0.95rem;
-  font-weight: 500;
-  padding: 10px 20px;
-  border: 1px solid var(--border);
+/* ── Messages ── */
+.message {
+  margin: 16px 0 0;
+  font-size: 0.9rem;
   border-radius: 6px;
-  background: transparent;
-  color: var(--text-h);
-  cursor: pointer;
-  transition: background 0.2s;
-
-  &:hover {
-    background: var(--bg);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-  }
+  padding: 10px 14px;
 }
 
-/* ── Student list card ── */
-.student-list-card {
-  padding: 24px 32px;
-}
-
-.list-heading {
-  font-size: 1.1rem;
-  font-weight: 600;
-  margin-bottom: 16px;
-}
-
-.empty-state {
+.message--hint {
   color: var(--text);
+  background: transparent;
+  padding: 10px 0 0;
   font-style: italic;
-  text-align: center;
-  padding: 16px 0;
+}
+
+.message--error {
+  color: #c53030;
+  background: rgba(229, 62, 62, 0.08);
+  border: 1px solid rgba(229, 62, 62, 0.25);
+}
+
+/* ── Profile card ── */
+.profile-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 3px solid var(--border);
+  flex-shrink: 0;
+}
+
+.profile-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.profile-name {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-h);
   margin: 0;
 }
 
-/* ── Student list ── */
-.student-list {
+.profile-login {
+  font-size: 0.9rem;
+  color: var(--accent);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+/* ── Stats ── */
+.profile-stats {
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 8px;
+  background: var(--accent-bg);
+  border-right: 1px solid var(--border);
+
+  &:last-child {
+    border-right: none;
+  }
+}
+
+.stat-value {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--text);
+  margin-top: 2px;
+}
+
+/* ── Details list ── */
+.profile-details {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
-.student-item {
+.profile-details li {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 12px 16px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--bg);
+  gap: 12px;
+  font-size: 0.9rem;
 }
 
-.student-info {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.student-name {
+.detail-label {
   font-weight: 500;
-  color: var(--text-h);
-  font-size: 0.95rem;
-}
-
-.student-meta {
-  font-size: 0.82rem;
   color: var(--text);
+  min-width: 72px;
+  flex-shrink: 0;
 }
 
-.btn-remove {
-  font: inherit;
-  font-size: 0.82rem;
-  font-weight: 500;
-  padding: 5px 12px;
-  border: 1px solid rgba(229, 62, 62, 0.4);
-  border-radius: 5px;
-  background: transparent;
-  color: var(--danger);
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background 0.2s;
-  flex-shrink: 0;
+.detail-value {
+  color: var(--text-h);
+}
+
+.detail-link {
+  color: var(--accent);
+  text-decoration: none;
+  word-break: break-all;
 
   &:hover {
-    background: rgba(229, 62, 62, 0.08);
+    text-decoration: underline;
   }
+}
 
-  &:focus-visible {
-    outline: 2px solid var(--danger);
-    outline-offset: 2px;
+/* ── GitHub link ── */
+.github-link {
+  display: inline-block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #fff;
+  background: var(--accent);
+  padding: 9px 18px;
+  border-radius: 6px;
+  text-decoration: none;
+  align-self: flex-start;
+  transition: background 0.2s;
+
+  &:hover {
+    background: var(--accent-hover);
   }
 }
 
 /* ── Responsive ── */
 @media (max-width: 480px) {
-  .card {
-    padding: 24px 20px;
+  .search-card,
+  .profile-card {
+    padding: 24px 18px;
   }
 
-  .form-actions {
+  .search-row {
     flex-direction: column;
   }
 
-  .student-list-card {
-    padding: 20px;
+  .profile-header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .profile-identity {
+    align-items: center;
   }
 }
